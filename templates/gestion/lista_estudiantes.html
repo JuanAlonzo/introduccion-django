@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lista de Estudiantes</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      .badge {
+        background: #007bff;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Gestión Escolar</h1>
+    <a href="{% url 'crear_estudiante' %}">+ Nuevo Estudiante</a>
+    <h2>Estudiantes Inscritos</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre Completo</th>
+          <th>DNI</th>
+          <th>Curso</th>
+          <th>Foto</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+          <td>{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+          <td>{{ estudiante.dni }}</td>
+          <td>
+            <span class="badge">{{ estudiante.curso.nombre }}</span>
+          </td>
+          <td>
+            {% if estudiante.foto %}
+            <img
+              src="{{ estudiante.foto.url }}"
+              alt="Foto"
+              width="50"
+              height="50"
+              style="border-radius: 50%"
+            />
+            {% else %}
+            <span>Sin foto</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'actualizar_estudiante' estudiante.id %}">Editar</a>
+            |
+            <a
+              href="{% url 'eliminar_estudiante' estudiante.id %}"
+              style="color: red"
+              >Eliminar</a
+            >
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4">No hay estudiantes registrados aún.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

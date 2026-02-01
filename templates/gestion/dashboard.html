@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard Director</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        background-color: #f4f6f9;
+      }
+      h1 {
+        color: #333;
+      }
+
+      /* Grid para las tarjetas */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .card h3 {
+        margin: 0;
+        color: #666;
+        font-size: 0.9em;
+        text-transform: uppercase;
+      }
+      .card .number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 10px 0;
+      }
+
+      .alert {
+        color: #dc3545;
+      } /* Rojo para deudas */
+      .money {
+        color: #28a745;
+      } /* Verde para dinero */
+    </style>
+  </head>
+  <body>
+    <h1>📊 Panel de Control Principal</h1>
+    <p style="color: gray">
+      Fecha interna del sistema: <strong>{{ fecha_servidor }}</strong>
+    </p>
+    <p>Resumen en tiempo real de la institución.</p>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>Total Estudiantes</h3>
+        <div class="number">{{ total_estudiantes }}</div>
+        <small>Inscritos activos</small>
+      </div>
+
+      <div class="card">
+        <h3>Recaudado Hoy</h3>
+        <div class="number money">${{ recaudacion_hoy }}</div>
+        <small>Pagos procesados hoy</small>
+      </div>
+
+      <div class="card">
+        <h3>Falta Matrícula</h3>
+        <div class="number alert">{{ falta_matricular }}</div>
+        <small>Estudiantes sin pagar</small>
+      </div>
+    </div>
+
+    <br />
+    <a href="{% url 'lista_estudiantes' %}">Ver Lista de Estudiantes</a> |
+    <a href="{% url 'registrar_matricula' %}">Ir a Caja (Cobrar)</a>
+  </body>
+</html>

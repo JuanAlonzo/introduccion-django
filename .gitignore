@@ -1,0 +1,28 @@
+# Core 
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+db.sqlite3-journal
+
+# Entornos Virtuales
+venv/
+env/
+.venv/
+
+# Variables de Entorno
+.env
+.env.local
+
+# Archivos Estáticos y Media
+media/
+
+# Producción
+staticfiles/
+
+# IDEs y Sistema Operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Eliminar Estudiante</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        text-align: center;
+      }
+      .alert {
+        background: #ffeeba;
+        color: #856404;
+        padding: 15px;
+        border: 1px solid #ffeeba;
+      }
+      button {
+        background: #dc3545;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+      }
+      a {
+        margin-left: 10px;
+        text-decoration: none;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>¿Estás seguro?</h1>
+
+    <div class="alert">
+      <p>
+        Estás a punto de eliminar al estudiante:
+        <strong>{{ estudiante.nombre }} {{ estudiante.apellido }}</strong>
+      </p>
+      <p>Esta acción no se puede deshacer.</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Sí, eliminar</button>
+      <a href="{% url 'lista_estudiantes' %}">Cancelar</a>
+    </form>
+  </body>
+</html>
